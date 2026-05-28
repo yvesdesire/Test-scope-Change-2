@@ -1,0 +1,125 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww34000\viewh21460\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<html>\
+<head>\
+\'a0 <meta charset="UTF-8">\
+\'a0 <title>PI Scope Change</title>\
+\'a0 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+</head>\
+\
+<body>\
+\
+<h3 style="text-align:center;">PI Scope Change Chart</h3>\
+<canvas id="scopeChart"></canvas>\
+\
+<script>\
+\
+// ===============================\
+// CONFIG \'97 YOU EDIT ONLY THIS\
+// ===============================\
+\
+const PI_START = new Date("2026-01-01");\
+const PI_END\'a0\'a0 = new Date("2026-03-25");\
+\
+const TOTAL_FEATURES = 78;\
+const BASELINE_RATIO = 0.85;\
+\
+// ===============================\
+// HELPERS\
+// ===============================\
+\
+function daysBetween(d1, d2) \{\
+\'a0 return Math.floor((d2 - d1)/(1000*60*60*24));\
+\}\
+\
+// ===============================\
+// CALCULATIONS\
+// ===============================\
+\
+const totalDays = daysBetween(PI_START, PI_END);\
+\
+const baselineTotal = Math.round(TOTAL_FEATURES * BASELINE_RATIO);\
+const addedTotal\'a0\'a0\'a0 = TOTAL_FEATURES - baselineTotal;\
+\
+let labels = [];\
+let baseline = [];\
+let added = [];\
+let completed = [];\
+\
+// simulate realistic progression\
+for (let day = 0; day <= totalDays; day++) \{\
+\
+\'a0 labels.push(day);\
+\
+\'a0 baseline.push(baselineTotal);\
+\
+\'a0 let addedSoFar = Math.round(addedTotal * (day / totalDays));\
+\'a0 added.push(-addedSoFar);\
+\
+\'a0 let done = (day > totalDays * 0.7) ? 1 : 0;\
+\'a0 completed.push(done);\
+\}\
+\
+// ===============================\
+// CHART\
+// ===============================\
+\
+new Chart(document.getElementById('scopeChart'), \{\
+\'a0 type: 'bar',\
+\'a0 data: \{\
+\'a0\'a0\'a0 labels: labels,\
+\'a0\'a0\'a0 datasets: [\
+\'a0\'a0\'a0\'a0\'a0 \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 label: 'Baseline Scope',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 data: baseline,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 backgroundColor: 'lightgrey',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 stack: 'pos'\
+\'a0\'a0\'a0\'a0\'a0 \},\
+\'a0\'a0\'a0\'a0\'a0 \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 label: 'Added Scope',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 data: added,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 backgroundColor: '#17a2b8',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 stack: 'neg'\
+\'a0\'a0\'a0\'a0\'a0 \},\
+\'a0\'a0\'a0\'a0\'a0 \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 label: 'Completed',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 data: completed,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 backgroundColor: '#28a745',\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 stack: 'pos'\
+\'a0\'a0\'a0\'a0\'a0 \}\
+\'a0\'a0\'a0 ]\
+\'a0 \},\
+\'a0 options: \{\
+\'a0\'a0\'a0 responsive: true,\
+\'a0\'a0\'a0 plugins: \{\
+\'a0\'a0\'a0\'a0\'a0 title: \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 display: true,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 text: 'Program Increment Scope Change'\
+\'a0\'a0\'a0\'a0\'a0 \}\
+\'a0\'a0\'a0 \},\
+\'a0\'a0\'a0 scales: \{\
+\'a0\'a0\'a0\'a0\'a0 x: \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 stacked: true,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 title: \{ display: true, text: "Day of PI" \}\
+\'a0\'a0\'a0\'a0\'a0 \},\
+\'a0\'a0\'a0\'a0\'a0 y: \{\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 stacked: true,\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0 title: \{ display: true, text: "Features" \}\
+\'a0\'a0\'a0\'a0\'a0 \}\
+\'a0\'a0\'a0 \}\
+\'a0 \}\
+\});\
+\
+</script>\
+\
+</body>\
+</html>\
+}
